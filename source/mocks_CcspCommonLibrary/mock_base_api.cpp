@@ -261,3 +261,29 @@ extern "C" void Notify_change(char *event_name, void *new_value)
     (void)event_name;
     (void)new_value;
 }
+
+/*
+ * RDKBDEV-3702 / RDKBDEV-3490: TAD CcspTandD_Dml_Test links cosa_ip_dml.c without
+ * BbhmUdpEchoPlus / cosa_apis_ip_priv. Stub the same way as Notify_change.
+ */
+#include <pthread.h>
+#include <string.h>
+
+extern "C" {
+
+void *g_UdpEchoPlusObj = NULL;
+pthread_mutex_t UdpEchoPlusDiagMutex = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t  UdpEchoPlusDiagCond  = PTHREAD_COND_INITIALIZER;
+
+BOOL g_Tr143SpeedTestTestUsable = TRUE;
+
+void getDiagnosticState(unsigned int DiagType, char *DiagState)
+{
+    (void)DiagType;
+    if (DiagState == NULL)
+        return;
+    strncpy(DiagState, "None", 32);
+    DiagState[31] = '\0';
+}
+
+}
