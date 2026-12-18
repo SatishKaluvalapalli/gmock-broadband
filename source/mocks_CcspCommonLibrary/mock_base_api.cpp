@@ -261,11 +261,3 @@ extern "C" void Notify_change(char *event_name, void *new_value)
     (void)event_name;
     (void)new_value;
 }
-
-extern "C" int CosaGetParamValueString(char *param_name, char *buffer, unsigned long *size)
-{
-    (void)param_name;
-    (void)buffer;
-    (void)size;
-    return -1;
-}
